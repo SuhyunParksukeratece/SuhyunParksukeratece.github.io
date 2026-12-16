@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suhyun Park — Game Systems Programmer</title>
+<meta name="description" content="Portfolio of Suhyun Park, a game systems programmer and DigiPen student. Gameplay programming, AI and engine architecture.">
+<meta property="og:title" content="Suhyun Park — Game Systems Programmer">
+<meta property="og:description" content="Portfolio of Suhyun Park, a game systems programmer and DigiPen student.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--bg:#0b0b0e;--bg2:#141418;--ink:#f4f3ef;--mute:#8b8b95;--a1:#ff9a4d;--a2:#7fb2ff;--line:#ffffff1a;--d:'Inter Tight',system-ui,sans-serif;--s:'Inter Tight',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f2f0ea;--bg2:#e7e4dc;--ink:#101012;--mute:#62626b;--a1:#d4641a;--a2:#2d62c8;--line:#0000001a}}
+:root[data-theme=light]{--bg:#f2f0ea;--bg2:#e7e4dc;--ink:#101012;--mute:#62626b;--a1:#d4641a;--a2:#2d62c8;--line:#0000001a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--s);transition:background .5s,color .5s;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:2px solid var(--a1);outline-offset:3px}[hidden]{display:none!important}
+.mono{font:400 12px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 4vw 14px;background:linear-gradient(var(--bg),transparent)}
+header b{font:800 22px var(--d);letter-spacing:-.03em}header b i{color:var(--a1);font-style:normal}nav{display:flex;gap:2px;align-items:center}
+nav a,nav button{font:400 12px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;background:none;border:0;padding:8px 10px;cursor:pointer;position:relative}
+nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:2px;background:linear-gradient(90deg,var(--a1),var(--a2));transform:scaleX(0);transform-origin:left;transition:.35s}nav a:hover::after{transform:scaleX(1)}
+#hero{position:relative;height:100svh;min-height:680px;overflow:hidden;background:#060608;--ink:#f4f3ef;--mute:#9a9aa5;color:var(--ink)}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 84%,var(--bg));pointer-events:none;z-index:1}
+#hero .art{position:absolute;inset:0;background:center/cover var(--art,none);opacity:.5;mask-image:linear-gradient(#000 40%,transparent)}
+#g{position:absolute;inset:0;width:100%;height:100%}
+.hc{position:absolute;left:4vw;bottom:9vh;z-index:2;max-width:min(92vw,1100px)}
+h1{font:800 clamp(72px,15.5vw,250px)/.8 var(--d);margin:0 0 28px;letter-spacing:-.06em;text-transform:uppercase;color:#f4f3ef}
+h1 span{display:inline-block;animation:up 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*50ms + 150ms)}
+h1 em{font-style:normal;color:var(--a1)}
+@keyframes up{from{transform:translateY(80%) rotate(4deg);opacity:0}to{transform:none;opacity:1}}
+.hp{font:400 11px/1.6 var(--m);text-transform:uppercase;letter-spacing:.08em;max-width:400px;color:var(--mute);margin:0}
+.tl2{position:absolute;top:calc(88px + env(safe-area-inset-top,0px));left:4vw;display:flex;gap:6vw;z-index:2;color:var(--mute)}
+.vl{position:absolute;right:4vw;bottom:9vh;width:1px;height:96px;background:linear-gradient(#fff,transparent);opacity:.5;z-index:2}
+.sd{position:absolute;left:4vw;bottom:3vh;z-index:2;color:var(--mute)}
+#tip{position:absolute;left:0;top:0;pointer-events:none;z-index:3;color:var(--a1);opacity:0;transition:opacity .3s;white-space:nowrap}
+#hero .chips span{background:none;border-color:#ffffff30}#hero .btn{color:#f4f3ef;border-color:#ffffff40}#hero .btn.p{color:#0b0b0e;border-color:transparent}
+header b{display:flex;gap:10px;align-items:center;font:700 13px var(--d);letter-spacing:.1em;text-transform:uppercase}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}.chips span{border:1px solid var(--line);padding:6px 13px;border-radius:99px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-block;font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:15px 24px;border-radius:99px;background:none;cursor:pointer;transition:.3s}
+.btn.p{background:var(--a1);color:#0b0b0e;border-color:transparent}.btn:hover{border-color:var(--a1)}.btn.p:hover{filter:brightness(1.1)}
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;background:var(--bg2)}.mq div{display:flex;gap:56px;width:max-content;animation:mq 50s linear infinite;font:800 clamp(28px,4vw,52px) var(--d);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--mute)}.mq span:nth-child(3n){color:var(--a1);-webkit-text-stroke:0}@keyframes mq{to{transform:translateX(-50%)}}
+section.s{padding:14vh 4vw 4vh;max-width:1400px;margin:auto}
+h2{font:800 clamp(44px,8vw,120px)/.88 var(--d);margin:12px 0 0;letter-spacing:-.055em;text-transform:uppercase}h2 em{font-style:normal;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 22px}.fl button{font:400 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:.3s}
+.fl button[aria-pressed=true],.fl button:hover{color:#07080d;background:var(--a1);border-color:var(--a1)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:22px}
+.card{position:relative;border:1px solid var(--line);border-radius:8px;background:var(--bg2);overflow:hidden;cursor:pointer;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s,border-color .3s}
+.card:hover,.card:focus-visible{border-color:var(--a1)}.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px at var(--px,50%) var(--py,0),color-mix(in srgb,var(--a1) 16%,transparent),transparent);opacity:0;transition:opacity .3s}.card:hover::after{opacity:1}
+.md{position:relative;aspect-ratio:16/10;background:radial-gradient(80% 90% at 30% 20%,color-mix(in srgb,var(--a1) 10%,var(--bg2)),var(--bg));border-bottom:1px solid var(--line)}
+.md canvas,.md img,.md video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bd{position:absolute;left:14px;bottom:10px;font-size:10px}
+.cb{padding:20px 22px 24px}.cb h3{font:700 28px/1.05 var(--d);letter-spacing:-.03em;margin:8px 0 4px}.cb p{margin:0 0 14px;color:var(--mute)}
+.tg{display:flex;gap:6px;flex-wrap:wrap}.tg span{font:400 11px var(--m);border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--mute)}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(780px,100%);z-index:60;background:var(--bg);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .7s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:calc(26px + env(safe-area-inset-top,0px)) 5vw 60px;visibility:hidden}
+#dr.on{transform:none;visibility:visible}#sc{position:fixed;inset:0;z-index:55;background:#0009;backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .5s}#sc.on{opacity:1;pointer-events:auto}
+#dr h3{font:800 clamp(40px,6vw,76px)/.95 var(--d);letter-spacing:-.045em;margin:14px 0 6px}#dr .lede{font:500 22px/1.3 var(--d);color:var(--mute);margin:0 0 8px}
+#dr .md{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:22px 0}#dr h4{font:400 12px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--a1);margin:32px 0 10px}#dr ul{margin:0;padding-left:20px}#dr li{margin:7px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.gal img,.gal video{width:100%;border-radius:12px;border:1px solid var(--line)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:14px}.todo{color:var(--mute);font-style:italic}
+.dn{display:flex;justify-content:space-between;gap:10px;margin-top:44px;border-top:1px solid var(--line);padding-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:44px}
+.grid>div{border:1px solid var(--line);border-radius:8px;padding:26px;background:var(--bg2);transition:transform .35s,border-color .35s}.grid>div:hover{transform:translateY(-6px);border-color:var(--a2)}.grid h3{font:700 26px var(--d);letter-spacing:-.03em;margin:0 0 14px}
+.grid p{margin:0;display:flex;flex-wrap:wrap;gap:8px}.grid p span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;color:var(--mute);transition:.25s}.grid p span:hover{color:#07080d;background:var(--a1);border-color:var(--a1)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;margin-top:40px}.two p{font:500 clamp(20px,2vw,27px)/1.4 var(--d);letter-spacing:-.02em;margin:0 0 18px}
+.tl div{border-top:1px solid var(--line);padding:18px 0}.tl h3{font:700 24px var(--d);letter-spacing:-.02em;margin:4px 0}.tl p{margin:0;font:400 15px/1.5 var(--s);color:var(--mute)}
+.mail{display:block;font:800 clamp(30px,6.2vw,96px)/1 var(--d);letter-spacing:-.045em;background:none;border:0;color:var(--ink);padding:0;cursor:pointer;text-align:left;margin-top:30px;transition:color .3s;word-break:break-all}.mail:hover{color:var(--a1)}
+.cl{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px}.cl a{font:400 13px var(--m);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;transition:.3s}.cl a:hover{color:var(--a1);border-color:var(--a1)}
+#sky{width:100%;height:200px;display:block;margin-top:70px;border-top:1px solid var(--line)}#egg{height:26px;font:500 20px var(--d);color:var(--a1);opacity:0;transition:opacity 1.2s}#egg.on{opacity:1}
+footer{padding:20px 4vw 40px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}footer button{background:none;border:0;color:var(--mute);font:400 12px var(--m);cursor:pointer;letter-spacing:.1em}footer button:hover{color:var(--a1)}
+#cur,#dot{position:fixed;left:0;top:0;z-index:999;pointer-events:none}
+#cur i{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border:1.5px solid var(--a1);border-radius:50%;display:grid;place-items:center;transition:width .35s,height .35s,left .35s,top .35s,background .3s;font:500 11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:#07080d}
+#cur.hv i{width:58px;height:58px;left:-29px;top:-29px;background:color-mix(in srgb,var(--a1) 22%,transparent)}#cur.lb i{width:96px;height:96px;left:-48px;top:-48px;background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent}
+#dot{width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--ink);box-shadow:0 0 8px 2px var(--a1),0 0 24px 8px color-mix(in srgb,var(--a1) 45%,transparent)}
+#cur{display:block}#cur i,#cur.hv i,#cur.lb i{border:0;font-size:0;width:72px;height:72px;left:-36px;top:-36px;background:radial-gradient(circle,color-mix(in srgb,var(--a1) 42%,transparent) 0,color-mix(in srgb,var(--a2) 16%,transparent) 45%,transparent 70%)}
+#cur.hv i,#cur.lb i{width:124px;height:124px;left:-62px;top:-62px}
+.ov{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column}.ov.gate{background:#000b;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.gb{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:30px;width:min(420px,92vw)}.gb h3{font:800 28px var(--d);margin:0 0 6px}.gb input{width:100%;margin:16px 0 10px}
+.dh{display:flex;gap:10px;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;border-bottom:1px solid var(--line)}.dh b{font:800 20px var(--d)}.dh span{flex:1;color:var(--a2);font-size:13px}
+.db{display:grid;grid-template-columns:260px 1fr;flex:1;min-height:0}#dl{border-right:1px solid var(--line);overflow:auto;padding:10px}#dl button{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;color:var(--ink);padding:9px 12px;cursor:pointer;font:inherit}#dl button.on,#dl button:hover{border-color:var(--a1)}
+#df{overflow:auto;padding:18px 22px 60px}.fd{display:block;margin:0 0 14px}.fd span{display:block;font:400 11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+input,textarea,select{width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}textarea{min-height:90px;resize:vertical}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 22px}.mi{display:flex;gap:10px;align-items:center;margin:6px 0;font-size:13px;word-break:break-all}.btn.sm{padding:8px 14px}
+@media(max-width:820px){.two{grid-template-columns:1fr}nav a:not(.k){display:none}.db{grid-template-columns:1fr}#dl{border:0;border-bottom:1px solid var(--line);max-height:140px}}
+@media(pointer:coarse){#cur,#dot{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="cur" aria-hidden="true"><i></i></div><div id="dot" aria-hidden="true"></div>
+<header><b id="lg"></b><nav aria-label="Main"><a href="#work" class="k">Work</a><a href="#lab">Lab</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact" class="k">Contact</a><button id="th" aria-pressed="false">Theme</button></nav></header>
+<main>
+<section id="hero"><div class="art"></div><canvas id="g" aria-hidden="true"></canvas>
+<div class="tl2 mono"><span>Game Systems<br>Programmer</span><span>Portfolio<br>2026</span></div>
+<div class="hc"><h1 id="h1" aria-label="Suhyun Park"></h1>
+<p class="hp">I build the systems that bring interactive worlds to life. Gameplay programming, AI and engine architecture.</p>
+<div class="chips mono"><span>Redmond, WA</span><span>DigiPen · BS CS RTIS</span><span>Graduating Apr 2028</span><span id="cnt"></span></div>
+<div class="btns"><a class="btn p" href="#work" data-cur="Go">Explore my work</a><a class="btn" id="rs" href="#contact">Resume</a></div></div>
+<i class="vl"></i><div class="sd mono">Scroll down</div><div id="tip" class="mono"></div></section>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+<section class="s" id="work"><div class="mono rv">01 — Selected work</div><h2 class="rv">Games &amp; <em>systems</em></h2><div class="fl rv" role="group" aria-label="Filter projects"></div><div class="cg rv" id="L1"></div></section>
+<section class="s" id="lab"><div class="mono rv">02 — Engineering lab</div><h2 class="rv">Under the <em>hood</em></h2><p class="rv" style="color:var(--mute);max-width:520px">Technical coursework that is not a complete game.</p><div class="cg rv" id="L2" style="margin-top:30px"></div></section>
+<section class="s" id="skills"><div class="mono rv">03 — Skills</div><h2 class="rv">Technical <em>toolkit</em></h2><div class="grid rv" id="sk"></div></section>
+<section class="s" id="about"><div class="mono rv">04 — About</div><h2 class="rv">Systems that feel <em>good to play</em></h2>
+<div class="two rv"><div><p>I am a computer science student at DigiPen Institute of Technology, pursuing a degree in Computer Science in Real-Time Interactive Simulation through a dual-degree program with Keimyung University.</p>
+<p>My primary interests lie in gameplay systems, artificial intelligence, engine architecture, and real-time interactive technologies. I enjoy designing systems that connect technical functionality with engaging player experiences.</p>
+<p style="color:var(--mute)">Outside of code I enjoy Harry Potter and exploring creative interactive experiences. The constellation on the home page is Scorpius.</p></div>
+<div class="tl"><div><span class="mono">Apr 2028 (expected)</span><h3>DigiPen Institute of Technology</h3><p>Redmond, Washington. BS in Computer Science in Real-Time Interactive Simulation.</p></div>
+<div><span class="mono">Dual degree</span><h3>Keimyung University</h3><p>Daegu, South Korea. Game Engineering.</p></div>
+<div><span class="mono">Coursework</span><h3>Relevant classes</h3><p>Game Engine Architecture, Advanced Computer Graphics, Computer Networks, Algorithm Analysis, Discrete Mathematics, Game Development.</p></div>
+<div><span class="mono">Activities</span><h3>Student Council</h3><p>LAN Party event planning.</p></div></div></div></section>
+<section class="s" id="contact"><div class="mono rv">05 — Contact</div><h2 class="rv">Let's build <em>something</em></h2>
+<button class="mail rv" id="mail" data-cur="Copy"></button><div class="mono" id="cp" style="margin-top:10px;height:18px"></div>
+<div class="cl rv"><a id="gh" target="_blank" rel="noopener">GitHub</a><a id="li" target="_blank" rel="noopener">LinkedIn</a><a id="cv" target="_blank" rel="noopener">Resume PDF</a></div>
+</section>
+</main>
+<footer><span>© 2026 Suhyun Park. Redmond, Washington.</span><button id="dvb">Developer</button></footer>
+<div id="sc"></div><aside id="dr" role="dialog" aria-modal="true" aria-labelledby="dt"></aside>
+<div class="ov gate" id="gate" hidden><div class="gb"><h3>Developer mode</h3><div class="mono">Enter the password</div><input id="pw" type="password" autocomplete="off" aria-label="Password"><div class="mono" id="gm" style="color:var(--a2);height:16px"></div><div class="bar"><button class="btn p sm" id="go">Unlock</button><button class="btn sm" id="gx">Cancel</button></div></div></div>
+<div class="ov" id="dv" hidden><div class="dh"><b>Developer mode</b><span id="dm"></span><button class="btn p sm" id="dpub">Download index.html</button><button class="btn sm" id="dcl">Close</button></div><div class="db"><div id="dl"></div><div id="df"></div></div></div>
+<script type="application/json" id="data">{"github":"https://github.com/SuhyunParksukeratece","linkedin":"https://www.linkedin.com/in/suhyun-park-3271933b6/","email":"xjcl2058@gmail.com","resumeUrl":null,"art":null,"projects":[{"n":"Kaiku","t":"Animal AI and Behavior Trees","team":"AfterImage","period":"Fall 2026","role":"Game Programmer / AI Programmer","tech":["Unreal Engine 5","C++","Behavior Trees","Blackboards","AI Perception"],"overview":"A game project involving animal AI and interactive cave environments.","contrib":["Designed and implemented an animal AI system.","Implemented deer patrol, pursuit, and return behaviors.","Restricted animal movement to designated areas.","Integrated Unreal Engine AI Perception with Behavior Trees and Blackboards.","Implemented transitions between standing, walking, and running states.","Prevented animals from immediately resuming pursuit after losing the player until a new detection occurred."],"challenges":["Maintaining consistent AI behavior when the player enters or exits an animal's designated area.","Preventing invalid movement destinations and unwanted pursuit behavior."],"focus":"AI state transitions, perception-driven behavior, navigation constraints, and modular AI architecture.","c":"AI","viz":"tree","media":[]},{"n":"MovingCompany","t":"Gameplay Systems","period":"2026","role":"Game Programmer","tech":["Unreal Engine 5","C++","Physics Handles","Gameplay Systems"],"overview":"A first-person moving and stealth game that combines physical object interactions, equipment management, and homeowner AI.","contrib":["Object interaction and carrying systems.","Physics Handle-based interaction for large objects.","Socket-based carrying for smaller objects.","Equipment and inventory systems.","Suspicion and alert-related gameplay systems."],"focus":"Physics-based interactions, modular gameplay architecture, item management, and interconnected gameplay systems.","note":"Individual vs. team attribution is being confirmed against the repository.","repo":"https://github.com/SuhyunParksukeratece/MC","c":"Gameplay","viz":"grid","media":[]},{"n":"Smash Run!?","t":"Object Pooling and Enemy AI","period":"Sep 2025 – Nov 2025","role":"Game Programmer / AI Programmer","tech":["Unreal Engine 5.5","C++","Behavior Trees","Blackboards","DataTables"],"overview":"A game project featuring multiple enemy types and reusable enemy spawning systems.","contrib":["Developed a reusable enemy object pooling system using UWorldSubsystem.","Designed an IPoolable interface for actor lifecycle management.","Implemented actor preallocation, activation, deactivation, and reuse.","Implemented weighted enemy spawning using DataTables.","Managed enemy spawn locations through designated spawn volumes.","Reset actor visibility, collision, and transforms when recycling enemies.","Implemented Behavior Tree tasks and AI behaviors for five enemy types.","Worked with GameMode, GameState, and GameInstance."],"challenges":["Repeated actor creation and destruction during gameplay.","Managing enemy states correctly when actors are returned to and retrieved from an object pool."],"solutions":"Implemented a reusable lifecycle management system that separates actor allocation from runtime activation and deactivation.","repo":"https://github.com/SuhyunParksukeratece/Smash_Run","c":"AI Gameplay","viz":"pool","media":[]},{"n":"UK / CH6","t":"Action RPG and UI Systems","period":"Jan 2026 – Apr 2026","role":"Game Programmer / UI Programmer","team":"10 members","tech":["Unreal Engine 5","C++","UMG","Blueprint"],"overview":"A single-player PC action RPG developed as a collaborative team project. The player fights with attacks, parries and dashes, and crafts weapons from gathered materials.","video":"https://www.youtube.com/watch?v=51RoWB-qPlQ","contrib":["Developed modular user interface systems.","Implemented HUD components.","Implemented settings and control-related interfaces.","Developed game-over screens.","Managed widget layers and widget lifecycles.","Implemented input mode transitions between gameplay and UI.","Managed mouse cursor visibility and user interaction states."],"challenges":["Maintaining consistent UI states while transitioning between gameplay and menu interactions."],"focus":"UI architecture, widget lifecycle management, input handling, and team-based game development.","repo":"https://github.com/SuhyunParksukeratece/UK","c":"Gameplay","viz":"grid","media":[]},{"n":"Custom 2D Game Engine","t":"C++ Engine Architecture","role":"Engine Programmer","tech":["C++","Game Engine Architecture"],"overview":"A custom 2D game engine developed as part of game programming coursework.","contrib":["Worked with a GameObject and component-based architecture.","Implemented sprite animation functionality.","Developed collision-related systems.","Implemented camera transformations.","Worked on input handling and game-state management.","Integrated reusable engine modules."],"focus":"Component architecture, modular programming, object lifecycle, real-time updates, collision, and reusable engine systems.","note":"The split between my work and the original course framework is being documented.","repo":"https://github.com/SuhyunParksukeratece/Custom2DGameEngine","c":"Engine","viz":"layers","media":[]},{"n":"Fabrication","t":"Horror Game","role":"Game Programmer","tech":["Unreal Engine 5","Gameplay Systems","DataTables"],"overview":"A horror game project focused on atmospheric gameplay and player interaction.","contrib":["Worked on flashlight-related gameplay systems.","Implemented lighting-related functionality.","Used DataTables for data-driven gameplay functionality."],"focus":"Atmospheric gameplay, lighting, interaction systems, and data-driven development.","repo":"https://github.com/SuhyunParksukeratece/Fabrication","c":"Gameplay","viz":"light","media":[]},{"n":"SplineForge","t":"Procedural Road Generation","status":"In development","role":"Programmer","tech":["Unreal Engine 5","C++","Splines","Procedural Generation"],"overview":"A procedural road generation project utilizing spline-based techniques.","focus":"Planned / in progress: spline-based road generation, procedural content generation, reusable environment tools, Unreal Engine workflows.","c":"Engine","viz":"spline","media":[]},{"n":"Pawshionista","t":"Character Customization Game","role":"Game Programmer","overview":"A game project involving character customization and interactive gameplay systems.","contrib":["Character customization UI.","Scoring systems.","Timer functionality.","Result screens.","Camera and input-related functionality."],"note":"Technology stack, period and individual contributions are being verified.","c":"Gameplay","viz":"grid","media":[]},{"n":"Computer Graphics — CS300","t":"Vulkan Rendering","lab":1,"course":"Advanced Computer Graphics I","tech":["C++","Vulkan","GLSL"],"contrib":["Phong lighting.","Deferred rendering.","Multiple dynamic light sources.","Normal mapping.","Real-time rendering techniques.","Graphics pipeline implementation."],"focus":"Real-time rendering, lighting calculations, shader development, and graphics programming.","repo":"https://github.com/SuhyunParksukeratece/CS300-assignment","c":"Graphics","viz":"light","media":[]},{"n":"Computer Networks — CS260","t":"Multiplayer Networking and Lockstep","lab":1,"course":"Computer Networks I","tech":["C++","WinSock","TCP","UDP"],"contrib":["Socket programming.","HTTP proxy implementation.","Client-server communication.","Multiplayer lockstep synchronization.","Multiplayer testing with two and four players."],"focus":"Network communication, multiplayer synchronization, protocol implementation, and distributed game state management.","repo":"https://github.com/SuhyunParksukeratece/CS260-assignment","c":"Networking","viz":"net","media":[]},{"n":"Algorithm Analysis — CS330","t":"Algorithms and Data Structures","lab":1,"tech":["C++","Algorithms","Data Structures"],"contrib":["Graph algorithms.","Dijkstra's algorithm and constrained shortest-path problems.","Backtracking.","Best-first search.","Traveling Salesperson Problem.","Maximum subarray algorithms.","Algorithm optimization and complexity analysis."],"focus":"Problem-solving, algorithm design, computational efficiency, and algorithm selection.","c":"Algorithms","viz":"graph","media":[]}],"skills":{"Languages":["C","C++","C#","GLSL"],"Game Development":["Unreal Engine 5","Blueprint","UMG","Gameplay Programming","Game Engine Architecture","Component-based Architecture","Physics-based Interaction"],"Artificial Intelligence":["Behavior Trees","Blackboards","AI Perception","Enemy AI","Patrol and Pursuit Behaviors","AI State Management"],"Game Systems":["Object Pooling","Actor Lifecycle Management","Data-driven Gameplay","Inventory Systems","Collision Systems","Input Management"],"Graphics":["Vulkan","OpenGL","Shader Programming","Deferred Rendering","Phong Lighting","Normal Mapping"],"Networking":["TCP/IP","UDP","WinSock","Multiplayer Networking","Lockstep Synchronization","HTTP Proxy"],"Tools":["Git","GitHub","Perforce","Visual Studio","CMake"]},"devHash":"afbfd10deb98df2ffddc06961eea02e5b338cb2b2e4a675a4d4288f51e6f6900"}</script>
+<script>
+const PRISTINE='<!DOCTYPE html>'+document.documentElement.outerHTML;
+const DATA=JSON.parse(document.getElementById('data').textContent);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),safe=u=>/^(\/_blob\/|https:\/\/|media\/)/.test(u||'')?u:'';
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const HOSTED=typeof claude!=='undefined';
+let A1='#7cf5c8',A2='#ff7a59',IN='#f2f3f7';
+function colors(){const s=getComputedStyle(document.documentElement);A1=s.getPropertyValue('--a1').trim();A2=s.getPropertyValue('--a2').trim();IN=s.getPropertyValue('--ink').trim()}colors();
+$('#th').onclick=()=>{const r=document.documentElement,l=getComputedStyle(r).getPropertyValue('--bg').trim()==='#f2f0ea';r.dataset.theme=l?'dark':'light';$('#th').setAttribute('aria-pressed',!l);setTimeout(colors,60)};
+/* ---------- Diagrams (illustrative, not gameplay footage) ---------- */
+const R=s=>{s=Math.sin(s*127.1)*43758.5;return s-Math.floor(s)};
+const bz=(p,u)=>{const v=1-u;return[0,1].map(k=>v*v*v*p[0][k]+3*v*v*u*p[1][k]+3*v*u*u*p[2][k]+u*u*u*p[3][k])};
+const V={
+tree(g,w,h,t){let pv=[];[1,2,4,7].forEach((n,l)=>{const c=[];for(let i=0;i<n;i++){const x=w*(i+.5)/n,y=h*(.16+l*.24);c.push([x,y]);if(l){const p=pv[i>>1];g.strokeStyle=IN;g.globalAlpha=.25;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(x,y);g.stroke()}}c.forEach(([x,y],i)=>{g.globalAlpha=1;g.fillStyle=Math.sin(t/600-l*1.1+i)>.55?A1:'#ffffff26';g.fillRect(x-14,y-7,28,14)});pv=c})},
+grid(g,w,h,t,s){for(let i=0;i<5;i++)for(let j=0;j<3;j++){const x=w*(i+.5)/5,y=h*(j+.5)/3;g.globalAlpha=1;g.fillStyle=Math.sin(t/900+R(i*7+j*3+s)*9)>.4?A2:'#ffffff1f';g.fillRect(x-w*.07,y-h*.1,w*.14,h*.2);if(i<4){g.strokeStyle=IN;g.globalAlpha=.2;g.beginPath();g.moveTo(x+w*.07,y);g.lineTo(x+w*.13,y);g.stroke()}}g.globalAlpha=1},
+pool(g,w,h,t){for(let i=0;i<12;i++){const x=w*(i+.5)/12,ph=(t/1400+i/12)%1,on=ph<.5;g.fillStyle=on?A1:'#ffffff26';const y=h*(on?.28+.2*Math.sin(ph*6.28):.72);g.fillRect(x-w*.03,y-h*.06,w*.06,h*.12)}g.strokeStyle=IN;g.globalAlpha=.25;g.strokeRect(w*.03,h*.6,w*.94,h*.26);g.globalAlpha=1},
+layers(g,w,h,t){for(let i=0;i<4;i++){const y=h*(.14+i*.2),k=(Math.sin(t/800-i)+1)/2;g.fillStyle='#ffffff1c';g.fillRect(w*.15,y,w*.7,h*.14);g.fillStyle=A1;g.fillRect(w*.15,y,w*.7*(.1+.4*k),h*.14);g.fillStyle=A2;g.fillRect(w*(.15+.65*k),y,w*.05,h*.14)}},
+light(g,w,h,t){const cx=w/2,cy=h/2,r=h*.3;[A1,A2,IN].forEach((c,i)=>{const a=t/1200+i*2.1,x=cx+Math.cos(a)*r*1.7,y=cy+Math.sin(a)*r;const q=g.createRadialGradient(x,y,0,x,y,r*2.2);q.addColorStop(0,c+'66');q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(0,0,w,h);g.fillStyle=c;g.beginPath();g.arc(x,y,3,0,7);g.fill()});g.strokeStyle=IN;g.globalAlpha=.35;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();g.globalAlpha=1},
+spline(g,w,h,t){const a=Math.sin(t/1500)*h*.12,p=[[w*.08,h*.7],[w*.35,h*.15+a],[w*.65,h*.9-a],[w*.92,h*.3]];const L=()=>{g.beginPath();g.moveTo(...p[0]);g.bezierCurveTo(...p[1],...p[2],...p[3]);g.stroke()};g.lineWidth=14;g.strokeStyle='#ffffff1a';L();g.lineWidth=2;g.strokeStyle=A1;L();p.forEach(([x,y],i)=>{g.fillStyle=i%3?A2:IN;g.fillRect(x-4,y-4,8,8)});const d=bz(p,(t/2500)%1);g.fillStyle=A2;g.beginPath();g.arc(d[0],d[1],5,0,7);g.fill();g.lineWidth=1},
+net(g,w,h,t){const P=[[.5,.15],[.85,.5],[.5,.85],[.15,.5]].map(([x,y])=>[x*w,y*h]);P.forEach((a,i)=>P.forEach((b,j)=>{if(j>i){g.strokeStyle=IN;g.globalAlpha=.2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();const k=(t/1000+i*.3+j*.17)%1;g.globalAlpha=1;g.fillStyle=A1;g.fillRect(a[0]+(b[0]-a[0])*k-2,a[1]+(b[1]-a[1])*k-2,4,4)}}));P.forEach(([x,y],i)=>{g.fillStyle=i?IN:A2;g.beginPath();g.arc(x,y,7,0,7);g.fill()})},
+graph(g,w,h,t,s){const n=9,Q=Array.from({length:n},(_,i)=>[w*(.1+.8*R(i*3+s)),h*(.12+.76*R(i*5+s+1))]),m=Math.floor((t/500)%(n+3));g.lineWidth=1.5;for(let i=0;i<n-1;i++){g.strokeStyle=i<m?A1:IN;g.globalAlpha=i<m?1:.2;g.beginPath();g.moveTo(...Q[i]);g.lineTo(...Q[i+1]);g.stroke()}g.globalAlpha=1;g.lineWidth=1;Q.forEach(([x,y],i)=>{g.fillStyle=i<=m?A2:IN;g.beginPath();g.arc(x,y,5,0,7);g.fill()})}};
+const VZ=[];let vio;
+function regViz(root){vio=vio||new IntersectionObserver(es=>es.forEach(e=>e.target._v=e.isIntersecting));(root||document).querySelectorAll('canvas.viz').forEach(c=>{c._v=false;VZ.push(c);vio.observe(c)})}
+/* ---------- Render ---------- */
+const media=(p,i,big)=>{const m=(p.media||[])[0],s=m&&safe(m.src);if(s)return m.type==='video'?`<video src="${h(s)}" muted loop playsinline preload="metadata"${big?' controls':''}></video>`:`<img src="${h(s)}" alt="${h(p.n)}" loading="lazy">`;return`<canvas class="viz" data-v="${h(p.viz||'grid')}" data-s="${i}"></canvas><span class="mono bd">System diagram · illustrative</span>`};
+const card=(p,i)=>`<article class="card" data-i="${i}" data-c="${h(p.c)}" tabindex="0" role="button" aria-label="Open ${h(p.n)}" data-cur="View"><div class="md">${media(p,i)}</div><div class="cb"><div class="mono">${String(i+1).padStart(2,'0')} · ${h(p.status||p.period||p.course||'')}${p.video?' · ▶ VIDEO':''}</div><h3>${h(p.n)}</h3><p>${h(p.t)}</p><div class="tg">${(p.tech||[]).slice(0,4).map(t=>'<span>'+h(t)+'</span>').join('')}</div></div></article>`;
+let filt='All';
+function renderWork(){VZ.length=0;const P=DATA.projects;$('#L1').innerHTML=P.map((p,i)=>p.lab?'':card(p,i)).join('');$('#L2').innerHTML=P.map((p,i)=>p.lab?card(p,i):'').join('');
+ const cs=['All',...new Set(P.flatMap(p=>(p.c||'').split(/\s+/).filter(Boolean)))];if(!cs.includes(filt))filt='All';
+ $('.fl').innerHTML='';cs.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c===filt);b.onclick=()=>{filt=c;applyF();$$('.fl button').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('.fl').append(b)});
+ $('#cnt').textContent=P.filter(p=>!p.lab).length+' games · '+P.filter(p=>p.lab).length+' labs';applyF();regViz($('#work'));regViz($('#lab'))}
+function applyF(){$$('.card').forEach(c=>c.hidden=filt!=='All'&&!(c.dataset.c||'').split(/\s+/).includes(filt))}
+function renderStatic(){$('#sk').innerHTML=Object.entries(DATA.skills).map(([k,v])=>`<div><h3>${h(k)}</h3><p>${v.map(x=>'<span>'+h(x)+'</span>').join('')}</p></div>`).join('');
+ $('#mq').innerHTML=[0,1].map(()=>Object.values(DATA.skills).flat().map(x=>'<span>'+h(x)+'</span>').join('')).join('');
+ $('#mail').textContent=DATA.email;$('#gh').href=safe(DATA.github);$('#li').href=safe(DATA.linkedin);
+ const r=safe(DATA.resumeUrl);if(r){$('#cv').href=r;$('#rs').href=r;$('#rs').target='_blank';$('#cv').hidden=false}else{$('#cv').hidden=true}
+ document.documentElement.style.setProperty('--art',safe(DATA.art)?`url(${safe(DATA.art)})`:'none')}
+$('#h1').innerHTML=['Suhyun','Park'].map((w,k)=>w.split('').map((c,i)=>`<span style="--i:${i+k*6}" aria-hidden="true">${c}</span>`).join('')+(k?'<span style="--i:11" aria-hidden="true"><em>.</em></span>':'')).join('<br>');
+renderStatic();renderWork();
+$('#mail').onclick=async()=>{try{await navigator.clipboard.writeText(DATA.email);$('#cp').textContent='Copied to clipboard'}catch(e){location.href='mailto:'+DATA.email}setTimeout(()=>$('#cp').textContent='',2000)};
+$$('.rv').forEach(el=>{const o=new IntersectionObserver(es=>es[0].isIntersecting&&(el.classList.add('in'),o.disconnect()),{threshold:.08});o.observe(el)});
+/* ---------- Drawer ---------- */
+const dr=$('#dr'),sc=$('#sc');let cur=0,last;
+const ul=v=>Array.isArray(v)?'<ul>'+v.map(x=>'<li>'+h(x)+'</li>').join('')+'</ul>':'<p>'+h(v)+'</p>';const sec=(k,v)=>v&&(!Array.isArray(v)||v.length)?`<h4>${k}</h4>${ul(v)}`:'';
+function openP(i){const p=DATA.projects[i];cur=i;if(!dr.classList.contains('on'))last=document.activeElement;
+ const meta=[p.period,p.status,p.course,p.role,p.team&&'Team: '+p.team].filter(Boolean).join(' · '),ms=(p.media||[]).filter(m=>safe(m.src)).slice(1);
+ dr.innerHTML=`<button class="btn sm" id="x">Close</button>${dev?' <button class="btn sm p" id="ed">Edit this project</button>':''}<div class="mono" style="margin-top:24px">${String(i+1).padStart(2,'0')} / ${p.lab?'Engineering lab':'Game project'}</div><h3 id="dt">${h(p.n)}</h3><p class="lede">${h(p.t)}</p><div class="mono">${h(meta)}</div>
+ <div class="md" style="aspect-ratio:16/9">${media(p,i,1)}</div>${ms.length?'<div class="gal">'+ms.map(m=>m.type==='video'?`<video src="${h(safe(m.src))}" controls muted playsinline></video>`:`<img src="${h(safe(m.src))}" alt="" loading="lazy">`).join('')+'</div>':''}
+ ${sec('Overview',p.overview)}${p.tech&&p.tech.length?'<h4>Technologies</h4><div class="tags">'+p.tech.map(t=>'<span>'+h(t)+'</span>').join('')+'</div>':''}
+ ${sec(p.lab?'Technical work':'My technical contributions',p.contrib)}${sec('Technical challenges',p.challenges)}${sec('Implementation and solutions',p.solutions)}${sec('Technical focus',p.focus)}
+ ${p.note?'<h4>Note</h4><p class="todo">'+h(p.note)+'</p>':''}
+ ${(p.media||[]).length||p.video?'':'<h4>Gameplay video &amp; screenshots</h4><p class="todo">Real captures will be added here. Nothing is shown until it exists.</p>'}
+ ${safe(p.video)?`<h4>Gameplay video</h4><p><a class="btn p" href="${h(p.video)}" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>`:''}
+ <h4>Repository</h4>${safe(p.repo)?`<p><a href="${h(p.repo)}" target="_blank" rel="noopener">${h(p.repo)}</a></p>`:'<p class="todo">Repository link not provided.</p>'}
+ <div class="dn"><button class="btn" id="pv">← Prev</button><button class="btn" id="nx">Next →</button></div>`;
+ dr.classList.add('on');sc.classList.add('on');document.body.style.overflow='hidden';dr.scrollTop=0;regViz(dr);
+ $('#x').onclick=closeP;const n=DATA.projects.length;$('#pv').onclick=()=>openP((cur+n-1)%n);$('#nx').onclick=()=>openP((cur+1)%n);if($('#ed'))$('#ed').onclick=()=>{closeP();openDev(i)};$('#x').focus()}
+function closeP(){dr.classList.remove('on');sc.classList.remove('on');document.body.style.overflow='';last&&last.focus?.()}
+sc.onclick=closeP;addEventListener('keydown',e=>{if(e.key==='Escape'){closeP();if(!$('#gate').hidden)$('#gate').hidden=true}});
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openP(+c.dataset.i)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('card'))openP(+e.target.dataset.i)});
+/* card hover: tilt + video */
+document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c||reduce||touch)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',(x-.5)*8+'deg');c.style.setProperty('--rx',(.5-y)*6+'deg');c.style.setProperty('--px',x*100+'%');c.style.setProperty('--py',y*100+'%')});
+document.addEventListener('pointerover',e=>{const c=e.target.closest?.('.card');if(c){const v=c.querySelector('video');v&&v.play().catch(()=>{})}});
+document.addEventListener('pointerout',e=>{const c=e.target.closest?.('.card');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');const v=c.querySelector('video');v&&v.pause()}});
+/* ---------- Cursor ---------- */
+const cu=$('#cur'),dt=$('#dot'),ci=cu.firstChild;let ang=0,cx0=-99,cy0=-99,tx=-99,ty=-99,mx=-1e3,my=-1e3;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;mx=e.clientX;my=e.clientY;{const dx=e.movementX||0,dy=e.movementY||0;if(Math.hypot(dx,dy)>2)ang=Math.atan2(dy,dx);dt.style.transform=`translate(${tx}px,${ty}px) rotate(${ang}rad)`}const t=e.target.closest?.('[data-cur]'),l=t?t.dataset.cur:'';cu.classList.toggle('lb',!!l);ci.textContent=l;cu.classList.toggle('hv',!l&&!!e.target.closest?.('a,button,input,select,textarea'));const hr=$('#hero');hr.style.setProperty('--mx',(e.clientX/innerWidth*100)+'%');hr.style.setProperty('--my',(e.clientY/innerHeight*100)+'%')});
+/* ---------- Hero: cinematic space, Antares light, real Scorpius ---------- */
+const cv=$('#g'),g=cv.getContext('2d');let W,H,vis=true,star=[],orb=[],sh=[],SP=[],mw,hov=-1;
+const SC=[['β',.40,.08,'Graffias'],['δ',.45,.15,'Dschubba'],['σ',.55,.25,''],['α',.62,.31,'Antares'],['τ',.60,.39,''],['ε',.55,.49,''],['μ',.50,.59,''],['ζ',.42,.67,''],['η',.36,.75,''],['θ',.38,.84,'Sargas'],['ι',.46,.90,''],['κ',.55,.88,''],['λ',.61,.80,'Shaula']];
+(()=>{const p=SC.map(s=>[s[1]*26,s[2]*26]);$('#lg').innerHTML=`<svg width="22" height="26" viewBox="0 0 26 26" aria-hidden="true"><polyline points="${p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/><circle cx="${p[3][0]}" cy="${p[3][1]}" r="2.4" fill="var(--a1)"/></svg>Suhyun Park`})();
+const TL=-.32,ST=Math.sin(TL),CT=Math.cos(TL);
+function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ star=Array.from({length:Math.round(W*H/2600)},()=>({x:Math.random()*W,y:Math.random()*H,z:.2+Math.random()*.8,t:Math.random()*9}));
+ const m=W<760,bx=m?W*.08:W*.5,by=H*.12,bw=m?W*.84:W*.42,bh=H*.7;SP=SC.map(s=>[bx+s[1]*bw,by+s[2]*bh,s[0],s[3]]);
+ orb=Array.from({length:720},()=>{const r=22+Math.pow(Math.random(),1.8)*Math.min(W,900)*.3;return{a:Math.random()*6.28,r,s:(.5+Math.random()*.5)*18/Math.sqrt(r)/60}});
+ mw=document.createElement('canvas');mw.width=W+40;mw.height=H+40;const x=mw.getContext('2d');
+ [[.2,.75,.5,'#3a5fa8'],[.55,.5,.45,'#a8553a'],[.88,.2,.35,'#4a3a8a'],[.05,.2,.3,'#2a6f8a']].forEach(([a,b,r,c])=>{const R=r*Math.max(W,H)*.6,q=x.createRadialGradient(a*W+20,b*H+20,0,a*W+20,b*H+20,R);q.addColorStop(0,c+'55');q.addColorStop(1,c+'00');x.fillStyle=q;x.fillRect(0,0,W+40,H+40)});
+ for(let i=0;i<9000;i++){const u=Math.random(),n=(Math.random()+Math.random()+Math.random()-1.5)*H*.16;x.fillStyle=`rgba(${200+Math.random()*55|0},${170+Math.random()*60|0},${150+Math.random()*70|0},${Math.random()*.35})`;x.fillRect(W*u+n*.4+20,H*(.95-.85*u)+n+20,1.2,1.2)}}
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('#hero'));
+let lh=-2;
+function hero(t){if(!vis)return;const px=mx<0?0:Math.max(-.5,Math.min(.5,mx/W-.5)),py=my<0?0:Math.max(-.5,Math.min(.5,my/H-.5)),sx=-px*16,sy=-py*12;
+ g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#060608';g.fillRect(0,0,W,H);g.drawImage(mw,-20-px*14,-20-py*14);
+ star.forEach(s=>{g.globalAlpha=(.3+.7*Math.abs(Math.sin(t/1500+s.t)))*s.z;g.fillStyle='#fff';g.fillRect(s.x-px*s.z*22,s.y-py*s.z*22,s.z*1.6,s.z*1.6)});
+ const ox=SP[3][0]+sx,oy=SP[3][1]+sy;g.globalCompositeOperation='lighter';
+ const q=g.createRadialGradient(ox,oy,0,ox,oy,190+8*Math.sin(t/700));q.addColorStop(0,'rgba(255,170,90,.6)');q.addColorStop(.25,'rgba(255,120,40,.18)');q.addColorStop(1,'rgba(255,100,30,0)');g.globalAlpha=1;g.fillStyle=q;g.fillRect(ox-230,oy-230,460,460);
+ const RM=Math.min(W,900)*.3;orb.forEach(o=>{if(!reduce)o.a+=o.s;const c=Math.cos(o.a)*o.r,s=Math.sin(o.a)*o.r*.28,x=ox+c*CT-s*ST,y=oy+c*ST+s*CT,k=o.r/RM;g.globalAlpha=(.25+.6*(1-k))*(Math.sin(o.a)<0?.6:1);g.fillStyle=k<.25?'#fff1d6':k<.6?'#ffb067':'#d9612a';g.fillRect(x,y,1.6,1.6)});
+ g.globalCompositeOperation='source-over';g.lineWidth=1;g.strokeStyle='#cfd8ff';g.globalAlpha=.32;g.beginPath();SP.forEach(([x,y],i)=>i?g.lineTo(x+sx,y+sy):g.moveTo(x+sx,y+sy));g.stroke();
+ const r=cv.getBoundingClientRect(),hx=mx-r.left,hy=my-r.top;let nh=-1;SP.forEach(([x,y],i)=>{if(Math.hypot(x+sx-hx,y+sy-hy)<22)nh=i});hov=nh;
+ SP.forEach(([x,y],i)=>{const a=i===3,v=i===hov;g.globalAlpha=1;g.fillStyle=a?'#ffd2a0':v?'#fff':'#dfe7ff';g.beginPath();g.arc(x+sx,y+sy,a?3.4:v?4:2.3,0,7);g.fill();if(v){g.strokeStyle='#ffffff88';g.beginPath();g.arc(x+sx,y+sy,10,0,7);g.stroke()}});
+ g.font='11px JetBrains Mono, monospace';g.fillStyle='#ffffffa0';g.globalAlpha=.7;g.fillText('SCORPIUS',SP[7][0]+sx+16,SP[7][1]+sy+4);
+ if(!reduce&&Math.random()<.004)sh.push({x:Math.random()*W*.8,y:Math.random()*H*.4,vx:6+Math.random()*5,vy:2+Math.random()*3,l:1});
+ sh=sh.filter(s=>(s.l-=.018)>0);sh.forEach(s=>{s.x+=s.vx;s.y+=s.vy;g.globalAlpha=s.l;g.strokeStyle='#fff';g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x-s.vx*7,s.y-s.vy*7);g.stroke()});g.globalAlpha=1;
+ if(hov!==lh){lh=hov;const tp=$('#tip');if(hov>=0){const s=SP[hov];tp.textContent=s[2]+' Sco'+(s[3]?' — '+s[3]:'');tp.style.transform=`translate(${s[0]+sx+16}px,${s[1]+sy-26}px)`;tp.style.opacity=1}else tp.style.opacity=0}}
+/* ---------- Main loop ---------- */
+function frame(t){hero(t);const T=reduce?2200:t,d=Math.min(2,devicePixelRatio||1);
+ for(let k=VZ.length-1;k>=0;k--){const c=VZ[k];if(!c.isConnected){VZ.splice(k,1);continue}if(!c._v)continue;const w=c.clientWidth,hh=c.clientHeight;if(c._w!==w||c._h!==hh){c.width=w*d;c.height=hh*d;c._w=w;c._h=hh}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,hh);x.globalAlpha=1;x.lineWidth=1;(V[c.dataset.v]||V.grid)(x,w,hh,T,+c.dataset.s)}
+ if(!touch){cx0+=(tx-cx0)*.2;cy0+=(ty-cy0)*.2;cu.style.transform=`translate(${cx0}px,${cy0}px)`}requestAnimationFrame(frame)}
+addEventListener('resize',size);size();requestAnimationFrame(frame);
+/* ---------- Developer mode ---------- */
+let dev=false,sel=0;
+const msg=s=>{$('#dm').textContent=s};
+function openGate(){if(dev)return openDev(0);$('#gate').hidden=false;$('#pw').value='';$('#gm').textContent='';$('#pw').focus()}
+$('#dvb').onclick=openGate;$('#gx').onclick=()=>$('#gate').hidden=true;
+addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key==='D')openGate();if(e.key==='Enter'&&document.activeElement===$('#pw'))$('#go').click()});
+$('#go').onclick=async()=>{if(await sha($('#pw').value)===DATA.devHash){dev=true;$('#gate').hidden=true;openDev(0)}else $('#gm').textContent='Wrong password'};
+const F=[['n','Name'],['t','Subtitle'],['period','Period'],['status','Status (e.g. In development)'],['role','Role'],['team','Team'],['course','Course'],['overview','Overview','ta'],['contrib','Contributions (one per line)','ln'],['challenges','Challenges (one per line)','ln'],['solutions','Solutions','ta'],['focus','Technical focus','ta'],['tech','Technologies (comma separated)','cs'],['video','Gameplay video URL (YouTube / itch.io)'],['repo','GitHub / itch.io URL'],['note','Note (shown as a to-do)'],['c','Categories (space separated)'],['viz','Diagram: tree grid pool layers light spline net graph']];
+const gv=(p,k,m)=>m==='ln'?(p[k]||[]).join('\n'):m==='cs'?(p[k]||[]).join(', '):(p[k]||'');
+const sv=(p,k,m,v)=>{if(m==='ln'||m==='cs'){const a=v.split(m==='ln'?'\n':',').map(x=>x.trim()).filter(Boolean);p[k]=a.length?a:null}else p[k]=v};
+const fld=(lab,val,on,m)=>{const d=document.createElement('label');d.className='fd';const s=document.createElement('span');s.textContent=lab;const e=document.createElement(m==='ta'||m==='ln'?'textarea':'input');e.value=val;e.oninput=()=>on(e.value);d.append(s,e);return d};
+let pend=0;const refresh=()=>{cancelAnimationFrame(pend);pend=requestAnimationFrame(()=>{renderWork();renderStatic()})};
+const btn=(t,f,c)=>{const b=document.createElement('button');b.className='btn sm '+(c||'');b.textContent=t;b.onclick=f;return b};
+function openDev(i){sel=i;$('#dv').hidden=false;drawDev();if(!HOSTED)msg('Edits are previews. Use "Download index.html" and commit it to GitHub to save.')}
+function drawDev(){const L=$('#dl');L.innerHTML='';DATA.projects.forEach((p,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+p.n;b.className=i===sel?'on':'';b.onclick=()=>{sel=i;drawDev()};L.append(b)});
+ const a=document.createElement('button');a.textContent='+ New project';a.onclick=()=>{DATA.projects.push({n:'New project',t:'Subtitle',c:'Gameplay',viz:'grid',media:[]});sel=DATA.projects.length-1;refresh();drawDev()};L.append(a);
+ const s=document.createElement('button');s.textContent='Site settings';s.className=sel===-1?'on':'';s.onclick=()=>{sel=-1;drawDev()};L.append(s);
+ const f=$('#df');f.innerHTML='';
+ if(sel===-1){
+  [['email','Email'],['github','GitHub URL'],['linkedin','LinkedIn URL']].forEach(([k,l])=>f.append(fld(l,DATA[k]||'',v=>{DATA[k]=v;refresh()})));
+  f.append(fld('Resume PDF (https URL or path like media/resume.pdf)',DATA.resumeUrl||'',v=>{DATA.resumeUrl=v||null;refresh()}));
+  f.append(fld('Hero background image (https URL or path like media/hero.jpg)',DATA.art||'',v=>{DATA.art=v||null;refresh()}));
+  const pw=fld('New developer password (applies after you download and commit the file)','',()=>{});const pi=pw.querySelector('input');pi.type='password';f.append(pw);f.append(btn('Set password',async()=>{if(pi.value.length>=8){DATA.devHash=await sha(pi.value);pi.value='';msg('Password changed. Download index.html to save.')}else msg('Use at least 8 characters.')}));return}
+ const p=DATA.projects[sel];if(!p)return;
+ const bar=document.createElement('div');bar.className='bar';
+ bar.append(btn('↑ Move up',()=>{if(sel>0){[DATA.projects[sel-1],DATA.projects[sel]]=[DATA.projects[sel],DATA.projects[sel-1]];sel--;refresh();drawDev()}}),btn('↓ Move down',()=>{if(sel<DATA.projects.length-1){[DATA.projects[sel+1],DATA.projects[sel]]=[DATA.projects[sel],DATA.projects[sel+1]];sel++;refresh();drawDev()}}));
+ const del=btn('Delete',()=>{if(del.dataset.c){DATA.projects.splice(sel,1);sel=0;refresh();drawDev()}else{del.dataset.c=1;del.textContent='Click again to confirm'}});bar.append(del);f.append(bar);
+ F.forEach(([k,l,m])=>f.append(fld(l,gv(p,k,m),v=>{sv(p,k,m,v);refresh()},m)));
+ const lb=document.createElement('label');lb.className='fd';const ck=document.createElement('input');ck.type='checkbox';ck.style.width='auto';ck.checked=!!p.lab;ck.onchange=()=>{p.lab=ck.checked;refresh()};lb.append(ck,' Engineering lab (not a complete game)');f.append(lb);
+ const mh=document.createElement('div');mh.className='mono';mh.textContent='Images and videos (the first one is the card cover)';f.append(mh);
+ (p.media||[]).forEach((m,k)=>{const r=document.createElement('div');r.className='mi';r.append(m.type+' · '+m.src,btn('Remove',()=>{p.media.splice(k,1);refresh();drawDev()}));f.append(r)});
+ if(HOSTED){const fi=document.createElement('input');fi.type='file';fi.accept='image/*,video/*';fi.onchange=async()=>{const x=fi.files[0],r=await upload(x);if(r){p.media=(p.media||[]).concat({type:x.type.startsWith('video')?'video':'image',src:r.url});refresh();drawDev()}};f.append(fi)}
+ else{const row=document.createElement('div');row.className='bar';const u=document.createElement('input');u.placeholder='https URL or path like media/uk-combat.mp4';u.setAttribute('aria-label','Media URL or path');const ty=document.createElement('select');ty.innerHTML='<option value="image">Image</option><option value="video">Video</option>';ty.style.width='auto';row.append(u,ty,btn('Add media',()=>{if(!safe(u.value.trim())){msg('Use an https URL or a path starting with media/');return}p.media=(p.media||[]).concat({type:ty.value,src:u.value.trim()});refresh();drawDev()}));f.append(row)}}
+async function upload(file){if(!file)return null;try{const as=await claude.use('assets');if(!as){msg('Uploads need editor access inside claude.ai.');return null}msg('Uploading…');const r=await as.upload(file);msg('');return r}catch(e){msg('Upload failed: '+(e.message||e.code));return null}}
+$('#dcl').onclick=()=>{$('#dv').hidden=true};
+$('#dpub').onclick=async()=>{const json=JSON.stringify(DATA).replace(/</g,'\\u003c');const html=PRISTINE.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/,(m,x,y)=>x+json+y);
+ if(!HOSTED){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';document.body.append(a);a.click();a.remove();msg('Downloaded index.html. Commit it to your GitHub repo to publish.');return}
+ try{const a=await claude.use('artifact');if(!a){msg('Publishing is only available to the owner or editors inside claude.ai.');return}msg('Publishing…');await a.publish(html)}catch(e){msg(e.code==='conflict'?'Someone else published first. Reload and retry.':e.code==='not_writer'||e.code==='not_granted'?'This account cannot publish. Changes are preview only.':'Publish failed: '+(e.message||e.code))}};
+</script>
+</body>
+</html>
